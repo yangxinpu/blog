@@ -1,0 +1,87 @@
+.travel-display {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg);
+}
+
+/* 纯色压暗层：均匀压暗海报，保证浮层文字可读 */
+.travel-display__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background-color: var(--scrim);
+  pointer-events: none;
+}
+
+/* 底部黑色阴影：下方向 var(--bg) 渐隐，承托文字浮层 */
+.travel-display__shade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  height: 42%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--scrim-mid) 55%,
+    var(--bg) 100%
+  );
+  pointer-events: none;
+}
+
+/* 文字浮层：水平居中、贴底 */
+.travel-display__overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  padding: 0 24px clamp(3rem, 8vh, 6rem);
+  text-align: center;
+  pointer-events: none;
+}
+
+.travel-display__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 7vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  /* "Nature" 沿用主色青绿 */
+  color: var(--accent);
+}
+
+/* "and"：青绿 → 蓝 横向渐变文字 */
+.travel-display__title-grad {
+  display: inline-block;
+  background-image: linear-gradient(90deg, var(--accent) 0%, var(--accent-blue) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* "Life"：蓝色 */
+.travel-display__title-life {
+  color: var(--accent-blue);
+}
+
+/* 副标题：强制单行，字号随视口缩放避免溢出 */
+.travel-display__subtitle {
+  margin: 0;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: clamp(0.72rem, 2.7vw, 1.1rem);
+  line-height: 1.65;
+  color: var(--text);
+}

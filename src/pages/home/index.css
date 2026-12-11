@@ -1,0 +1,167 @@
+/* ---------- Hero ---------- */
+
+.home-section {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--bg);
+}
+
+.home-shards {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.home-overlay {
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.home-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  min-height: 100dvh;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(28px, 4.5vh, 44px);
+  padding: clamp(24px, 5vh, 64px) 24px;
+}
+
+.home-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+  /* 标题在桌面端单行不折行，容器需容得下 72px 字号下的自然宽度（约 1210px）；
+     副标题自带 max-width:700px，不受此宽度影响 */
+  max-width: 1240px;
+}
+
+.home-title {
+  font-family: var(--font-hero);
+  /* vw 斜率需保证 ≥900px 时标题自然宽度 ≤ 视口 - 两侧 padding（斜率过大会在 900~1200 区间溢出右偏） */
+  font-size: clamp(1.6rem, 5.6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0;
+  color: var(--text);
+  margin: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  position: relative;
+  display: inline-block;
+}
+
+.home-title-part-left,
+.home-title-part-right {
+  display: inline-block;
+}
+
+.home-title-accent {
+  color: var(--accent);
+  will-change: transform;
+}
+
+.home-title-accent-blue {
+  color: var(--accent-blue);
+}
+
+.home-subtitle {
+  margin: 0;
+  max-width: 700px;
+  font-size: clamp(1rem, 1.7vw, 1.2rem);
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.home-subtitle-alt {
+  margin: 0;
+  max-width: 560px;
+  font-size: clamp(0.7rem, 1.7vw, 1rem);
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.home-card {
+  min-width: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 24px;
+  background: var(--bg-translucent);
+  overflow: hidden;
+}
+
+.home-card__eyebrow {
+  width: fit-content;
+  padding: 3px 8px;
+  border: 1px solid var(--tag-border);
+  border-radius: 9999px;
+  background: var(--tag-bg);
+  color: var(--accent-blue);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 1024px) {
+  .home-content {
+    padding-top: 64px;
+    padding-bottom: 40px;
+  }
+}
+
+@media (max-width: 899px) {
+  .home-content {
+    padding: 64px 20px 40px;
+    max-width: 100%;
+    gap: 28px;
+  }
+
+  .home-title {
+    font-size: clamp(1.1rem, 5.2vw, 1.9rem);
+    white-space: normal;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+
+  /* 允许两个语义段之间在窄屏自然折行 */
+  .home-title-part-left,
+  .home-title-part-right {
+    display: inline;
+  }
+
+  .home-subtitle {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+}
+
+/* ---------- 减少动态效果 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  /* reduced-motion 下 JS 不执行入场动画，文字直出 */
+  .home-title .home-title-accent {
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}

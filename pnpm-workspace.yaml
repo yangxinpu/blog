@@ -1,0 +1,8 @@
+# pnpm 12 起设置项统一收敛到 pnpm-workspace.yaml。
+# 本项目是独立单包项目（非 monorepo，无 packages 字段），此文件仅承载 pnpm 配置。
+# allowBuilds 为 pnpm 12 语法；CI 使用的 pnpm 9 默认不拦截依赖构建脚本，会忽略此键。
+allowBuilds:
+  esbuild: true
+  '@parcel/watcher': true
+  '@vgpu/adapter-node': true
+  webgpu: true
