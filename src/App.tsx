@@ -5,8 +5,7 @@ import { ScrollSmoother } from 'gsap/ScrollSmoother';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import Home from './pages/home';
 import KnowledgeIntro from './pages/knowledge-intro';
-import TravelDisplay from './pages/travel-display';
-import Introduction from './pages/introduction';
+// import TravelDisplay from './pages/travel-display';
 
 import Footer from './pages/footer';
 
@@ -199,8 +198,7 @@ function App() {
           <main>
             <Home />
             <KnowledgeIntro />
-            <Introduction />
-            <TravelDisplay />
+            {/* <TravelDisplay /> */}
             <Footer />
           </main>
         </div>

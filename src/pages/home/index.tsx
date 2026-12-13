@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import AeroShards from './components/aero-shards';
+import TechText from './components/tech-text';
 import './index.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -17,76 +18,7 @@ const Home = () => {
     const ctx = gsap.context((self) => {
       const q = self.selector as (selector: string) => HTMLElement[];
 
-      const titleEl = q('.home-title')[0];
-      const subtitleEls = [q('.home-subtitle')[0], q('.home-subtitle-alt')[0]].filter(
-        (el): el is HTMLElement => Boolean(el),
-      );
-
-      const introTimeline = gsap.timeline({ delay: 0.15 });
-      if (titleEl) {
-        introTimeline.from(titleEl, {
-          opacity: 0,
-          y: 84,
-          duration: 1.1,
-          ease: 'power3.out',
-        });
-      }
-      if (subtitleEls.length > 0) {
-        introTimeline.from(
-          subtitleEls,
-          {
-            opacity: 0,
-            y: 64,
-            duration: 0.9,
-            ease: 'power3.out',
-          },
-          0.68,
-        );
-      }
-
-      // 鼠标景深视差：文字被指针轻微吸引，呈现漂浮的灵动感（仅精细指针设备）
-      const mm = gsap.matchMedia();
-      mm.add('(pointer: fine) and (min-width: 769px)', () => {
-        const section = q('.home-section')[0];
-        if (!section) return;
-
-        const layers: { el: HTMLElement; dx: number; dy: number }[] = [];
-        if (titleEl) layers.push({ el: titleEl, dx: 12, dy: 8 });
-        subtitleEls.forEach((el) => layers.push({ el, dx: 6, dy: 4 }));
-
-        const tracked = layers.map(({ el, dx, dy }) => ({
-          dx,
-          dy,
-          xTo: gsap.quickTo(el, 'x', { duration: 0.9, ease: 'power3.out' }),
-          yTo: gsap.quickTo(el, 'y', { duration: 0.9, ease: 'power3.out' }),
-        }));
-
-        const onPointerMove = (e: PointerEvent) => {
-          const rect = section.getBoundingClientRect();
-          const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-          const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-          tracked.forEach(({ xTo, yTo, dx, dy }) => {
-            xTo(nx * dx);
-            yTo(ny * dy);
-          });
-        };
-
-        const onPointerLeave = () => {
-          tracked.forEach(({ xTo, yTo }) => {
-            xTo(0);
-            yTo(0);
-          });
-        };
-
-        section.addEventListener('pointermove', onPointerMove);
-        section.addEventListener('pointerleave', onPointerLeave);
-        return () => {
-          section.removeEventListener('pointermove', onPointerMove);
-          section.removeEventListener('pointerleave', onPointerLeave);
-        };
-      });
-
-      // Hero 滚动视差淡出
+      // Hero 滚动视差淡出（TechText 自身负责字符入场与指针交互）
       gsap.to(q('.home-content'), {
         opacity: 0,
         yPercent: -18,
@@ -117,40 +49,59 @@ const Home = () => {
             material="pearl"
             detail="balanced"
             effect="none"
-            scale={0.7}
+            scale={0.8}
             spread={1}
             depth={1}
-            speed={1}
-            spin={1}
+            speed={0.8}
+            spin={0.8}
             interaction="repel"
             density={1.5}
-            shardSize={1.1}
-            stretch={1}
-            turbulence={1}
-            glow={1}
+            shardSize={1}
+            stretch={0.7}
+            turbulence={0.7}
+            glow={0.9}
             edgeSoftness={2}
-            bloom={0.5}
+            bloom={0.45}
             grain={0.05}
             chromaticAberration={0.0075}
             transitionDuration={1}
             interactionRadius={1.5}
             interactionStrength={0.5}
             rippleIntensity={1}
-            holdToGather
+            holdToGather={false}
             paused={false}
           />
         </div>
         <div className="home-overlay" />
         <div className="home-content">
           <div className="home-hero-copy">
-            <h1 className="home-title">
-              <span className="home-title-part-left">Humans Steer,</span>{' '}
-              <span className="home-title-part-right home-title-accent">Agents <span className="home-title-accent-blue">Execute</span></span>
-            </h1>
-
-            <p className="home-subtitle">
-              积硅步，至千里 —— 只有持续学习和实践，才能成为更好的开发者
-            </p>
+            {/* 关闭指针悬浮/拖拽/踢字与自动游荡镜头：仅保留 assemble 入场，入场后用与背景同向的环境微动保持连贯 */}
+            <TechText
+              segments={[
+                { text: 'Humans Steer,\n', color: 'var(--accent-blue)' },
+                { text: 'Agents Execute', color: 'var(--primary-300)' }
+              ]}
+              align="left"
+              fontSize={400}
+              fontWeight={700}
+              letterSpacing={-0.07}
+              accentColor="var(--text)"
+              intro="assemble"
+              introDuration={1.8}
+              gradientFrom="var(--accent-blue-deep)"
+              gradientVia="var(--accent-blue)"
+              gradientTo="var(--primary-300)"
+              gradientAngle="diagonal"
+              ambient="flow"
+              shadow
+              reveal="off"
+              sweep={false}
+              selection={false}
+              labels={false}
+              draggable={false}
+              clickKick={false}
+              className="home-tech-text"
+            />
           </div>
         </div>
       </section>

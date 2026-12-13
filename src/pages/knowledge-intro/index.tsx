@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import CursorGrid from './components/cursor-grid';
 import BorderGlow from './components/border-glow';
@@ -98,8 +98,6 @@ const categories: Category[] = [
 const KnowledgeIntro: React.FC = () => {
   const headerRef = useRef<HTMLDivElement>(null);
   const categoriesRef = useRef<HTMLDivElement>(null);
-  // 卡片汇集完成后赋予正值，触发各卡片 BorderGlow 自身的扫光动画
-  const [sweepToken, setSweepToken] = useState(0);
 
 
 
@@ -137,14 +135,11 @@ const KnowledgeIntro: React.FC = () => {
         ease: 'power3.out',
         stagger: 0.06,
         clearProps: 'x,y,scale',
-        onComplete: () => setSweepToken(performance.now()),
       });
     };
 
     const resetAll = () => {
       convergeTween?.kill();
-      // 令牌归零：未起播的扫光取消、进行中的扫光隐藏
-      setSweepToken(0);
       setScattered();
     };
 
@@ -211,7 +206,7 @@ const KnowledgeIntro: React.FC = () => {
         </div>
 
         <div ref={categoriesRef} className="ki-categories animate-delay-1">
-          {categories.map((category, index) => (
+          {categories.map((category) => (
             <a
               key={category.title}
               href={kb(`/zh/${category.title}/`)}
@@ -227,11 +222,8 @@ const KnowledgeIntro: React.FC = () => {
                 glowRadius={40}
                 glowIntensity={1}
                 coneSpread={25}
-                animated={true}
                 colors={['var(--accent-blue)', 'var(--accent-blue-light)', 'var(--accent-blue-deep)']}
                 className="ki-category-card"
-                sweepToken={sweepToken}
-                sweepDelay={index * 70}
               >
                 <div className="ki-category-content">
                   <div className="ki-category-header">

@@ -34,68 +34,32 @@
   max-width: none;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: clamp(28px, 4.5vh, 44px);
-  padding: clamp(24px, 5vh, 64px) 24px;
+  align-items: flex-start;
+  /* 左下角对齐：标题贴底，左对齐；底/左内边距进一步收窄，让文字更靠下、更靠左 */
+  justify-content: flex-end;
+  text-align: left;
+  padding: clamp(24px, 5vh, 64px) clamp(8px, 1.5vw, 28px) clamp(10px, 2vh, 24px);
 }
 
 .home-hero-copy {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 20px;
+  align-items: flex-start;
   width: 100%;
   min-width: 0;
-  /* 标题在桌面端单行不折行，容器需容得下 72px 字号下的自然宽度（约 1210px）；
-     副标题自带 max-width:700px，不受此宽度影响 */
-  max-width: 1240px;
-}
-
-.home-title {
+  /* 桌面端限制画布宽度：文字不再铺满整屏，而是紧凑地收在左侧；
+     移动端保持 100%，避免字号被压得过小。TechText 会按容器宽度 fit，
+     收窄宽度同时也会等比收紧字符左右间距 */
+  max-width: 70%;
+  /* 标题分两行后字号显著放大，高度同步加大，避免纵向 fit 把字号压扁 */
+  height: clamp(220px, 42vh, 540px);
   font-family: var(--font-hero);
-  /* vw 斜率需保证 ≥900px 时标题自然宽度 ≤ 视口 - 两侧 padding（斜率过大会在 900~1200 区间溢出右偏） */
-  font-size: clamp(1.6rem, 5.6vw, 4.5rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: 0;
-  color: var(--text);
-  margin: 0;
-  max-width: 100%;
-  white-space: nowrap;
-  position: relative;
-  display: inline-block;
 }
 
-.home-title-part-left,
-.home-title-part-right {
-  display: inline-block;
-}
-
-.home-title-accent {
-  color: var(--accent);
-  will-change: transform;
-}
-
-.home-title-accent-blue {
-  color: var(--accent-blue);
-}
-
-.home-subtitle {
-  margin: 0;
-  max-width: 700px;
-  font-size: clamp(1rem, 1.7vw, 1.2rem);
-  line-height: 1.7;
-  color: var(--text);
-}
-
-.home-subtitle-alt {
-  margin: 0;
-  max-width: 560px;
-  font-size: clamp(0.7rem, 1.7vw, 1rem);
-  line-height: 1.7;
-  color: var(--text-secondary);
+/* TechText 根节点自身是 100%/100%，这里仅显式声明铺满父容器 */
+.home-tech-text {
+  width: 100%;
+  height: 100%;
 }
 
 .home-card {
@@ -132,36 +96,11 @@
   .home-content {
     padding: 64px 20px 40px;
     max-width: 100%;
-    gap: 28px;
   }
 
-  .home-title {
-    font-size: clamp(1.1rem, 5.2vw, 1.9rem);
-    white-space: normal;
-    overflow-wrap: break-word;
-    text-wrap: balance;
-  }
-
-  /* 允许两个语义段之间在窄屏自然折行 */
-  .home-title-part-left,
-  .home-title-part-right {
-    display: inline;
-  }
-
-  .home-subtitle {
+  .home-hero-copy {
+    /* 移动端放开宽度上限，避免字号被压得过小 */
     max-width: 100%;
-    overflow-wrap: break-word;
-  }
-}
-
-/* ---------- 减少动态效果 ---------- */
-
-@media (prefers-reduced-motion: reduce) {
-  /* reduced-motion 下 JS 不执行入场动画，文字直出 */
-  .home-title .home-title-accent {
-    transform: none !important;
-    opacity: 1 !important;
-    filter: none !important;
-    transition: none !important;
+    height: clamp(100px, 18vh, 180px);
   }
 }
